@@ -1,0 +1,117 @@
+{
+  "products": [
+    {
+      "id": "honor-magic-v6",
+      "name": "荣耀 Magic V6",
+      "category": "折叠屏",
+      "detail": "12 GB + 256 GB · 国行大折叠",
+      "reference": {
+        "cents": 899900,
+        "label": "12+256 GB 首发价",
+        "url": "https://www.honor.com/cn/news/honor-magic-v6-launch/",
+        "date": "2026-03-13",
+        "comparable": true
+      },
+      "links": [{"source": "honor", "url": "https://www.honor.com/cn/m/product/ord-10001010060304.html"}]
+    },
+    {
+      "id": "huawei-mate-xt2",
+      "name": "华为 Mate XT 2",
+      "category": "折叠屏",
+      "detail": "16 GB + 512 GB · 普通屏 · 国行三折叠",
+      "reference": {
+        "cents": 2199900,
+        "label": "16+512 GB 普通屏首发价",
+        "url": "https://consumer.huawei.com/cn/support/content/zh-cn16115136/",
+        "date": "2026-09-12",
+        "comparable": true
+      },
+      "links": [{"source": "huawei", "url": "https://consumer.huawei.com/cn/support/content/zh-cn16115136/"}]
+    },
+    {
+      "id": "samsung-fold8",
+      "name": "三星 Galaxy Z Fold8",
+      "category": "折叠屏",
+      "detail": "12 GB + 256 GB · 国行大折叠",
+      "reference": {
+        "cents": 1299900,
+        "label": "12+256 GB 厂商建议零售价",
+        "url": "https://support-cn.samsung.com.cn/campaign/event/psg/2026/promotion/october/",
+        "comparable": true
+      },
+      "links": [{"source": "samsung", "url": "https://www.samsung.com.cn/smartphones/galaxy-z-fold8/buy/"}]
+    },
+    {
+      "id": "rtx-5070",
+      "name": "GeForce RTX 5070",
+      "category": "显卡",
+      "variantRequired": true,
+      "detail": "12 GB · 追踪各板卡型号，报价按规格比较",
+      "reference": {
+        "cents": 459900,
+        "label": "NVIDIA 中国系列起价",
+        "url": "https://www.nvidia.cn/geforce/graphics-cards/50-series/rtx-5070-family/",
+        "comparable": false
+      },
+      "links": [{"source": "nvidia", "url": "https://www.nvidia.cn/geforce/graphics-cards/50-series/rtx-5070-family/"}]
+    },
+    {
+      "id": "rtx-5070-ti",
+      "name": "GeForce RTX 5070 Ti",
+      "category": "显卡",
+      "variantRequired": true,
+      "detail": "16 GB · 追踪各板卡型号，报价按规格比较",
+      "reference": {
+        "cents": 629900,
+        "label": "NVIDIA 中国系列起价",
+        "url": "https://www.nvidia.cn/geforce/graphics-cards/50-series/rtx-5070-family/",
+        "comparable": false
+      },
+      "links": [{"source": "nvidia", "url": "https://www.nvidia.cn/geforce/graphics-cards/50-series/rtx-5070-family/"}]
+    },
+    {
+      "id": "pico-space-pro",
+      "name": "PICO Space Pro",
+      "category": "头显",
+      "detail": "256 GB · 国行主机",
+      "reference": {
+        "cents": 1599900,
+        "label": "256 GB 发布会定价",
+        "url": "https://x0.ifengimg.com/ucms/2026_49/EE7985AAFC5D304136A2249871627BD9DFB9D54D_size556_w1732_h1040.png",
+        "date": "2026-12-02",
+        "comparable": true
+      },
+      "links": [
+        {"source": "pico", "url": "https://www.picoxr.com/cn/products/pico-space-pro"},
+        {"source": "jd", "url": "https://item.jd.com/100344380099.html"}
+      ]
+    },
+    {
+      "id": "vision-pro",
+      "name": "Apple Vision Pro",
+      "category": "头显",
+      "detail": "M5 · 256 GB · 中国大陆",
+      "reference": {
+        "cents": 2999900,
+        "label": "M5 256 GB 首发价",
+        "url": "https://www.apple.com.cn/newsroom/2025/10/apple-vision-pro-upgraded-with-the-powerful-m5-chip-and-comfortable-dual-knit-band/",
+        "date": "2025-10-22",
+        "comparable": true
+      },
+      "links": [{"source": "apple", "url": "https://www.apple.com.cn/shop/buy-vision/apple-vision-pro"}]
+    }
+  ],
+  "sources": [
+    {"id":"honor","name":"荣耀商城","kind":"厂商","status":"官方来源","note":"已核对 12 GB + 256 GB 首发资料。","url":"https://www.honor.com/cn/"},
+    {"id":"huawei","name":"华为商城","kind":"厂商","status":"官方来源","note":"已核对普通屏版首发资料。","url":"https://www.vmall.com/"},
+    {"id":"samsung","name":"三星商城","kind":"厂商","status":"官方来源","note":"可查询建议零售价和商城公开活动价。","url":"https://www.samsung.com.cn/"},
+    {"id":"nvidia","name":"NVIDIA 中国","kind":"厂商","status":"官方来源","note":"系列起价和产品参数可复核。","url":"https://www.nvidia.cn/geforce/"},
+    {"id":"pico","name":"PICO 中国","kind":"厂商","status":"官方来源","note":"已找到国行主机产品页。","url":"https://www.picoxr.com/cn/"},
+    {"id":"apple","name":"Apple 中国","kind":"厂商","status":"官方来源","note":"国行 M5 首发资料和官方购买页。","url":"https://www.apple.com.cn/"},
+    {"id":"jd","name":"京东","kind":"新品","status":"待授权","note":"京东联盟授权接口。记录需包含固定 SKU、库存和券门槛。","url":"https://union.jd.com/openplatform"},
+    {"id":"taobao","name":"淘宝／天猫","kind":"新品","status":"待授权","note":"淘宝客接口提供推广商品和优惠券有效期。","url":"https://developer.alibaba.com/docs/api.htm?apiId=35896"},
+    {"id":"pdd","name":"拼多多","kind":"新品","status":"待授权","note":"多多进宝接口可提供推广商品的优惠信息。","url":"https://open.pinduoduo.com/"},
+    {"id":"xianyu","name":"闲鱼","kind":"二手","status":"待验证","note":"目前优先支持人工录入可核验的同品相挂牌样本。","url":"https://open.goofish.com/"},
+    {"id":"zhuanzhuan","name":"转转","kind":"二手","status":"待授权","note":"开放平台可查询在售及指定型号最新一期成交价格区间。","url":"https://open.zhuanzhuan.com/welcome"}
+  ]
+}

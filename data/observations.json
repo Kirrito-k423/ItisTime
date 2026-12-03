@@ -1,0 +1,37 @@
+{
+  "points": [
+    {
+      "date": "2026-10-15",
+      "product": "samsung-fold8",
+      "source": "samsung",
+      "kind": "conditional",
+      "cents": 1249900,
+      "url": "https://support-cn.samsung.com.cn/campaign/event/psg/2026/promotion/october/",
+      "note": "三星中国活动档案列出的 12GB+256GB 厂商建议促销价。按活动开始日补录，实际售价以参与门店为准。",
+      "promotion": {
+        "name": "三星双十一限时购机礼遇",
+        "start": "2026-10-15",
+        "end": "2026-10-31",
+        "regularCents": 1299900,
+        "conditions": "活动期内完成购机激活，符合资格可在 11 月 15 日前申领。"
+      }
+    },
+    {
+      "date": "2026-12-02",
+      "product": "pico-space-pro",
+      "source": "pico",
+      "kind": "conditional",
+      "cents": 1349900,
+      "url": "https://x0.ifengimg.com/ucms/2026_49/BBB2614FF938AB969DE312E406652DD0BCC4BEAD_size635_w1744_h1066.png",
+      "note": "PICO 发布会演示屏（凤凰网现场图）公布的 256 GB 首销价。实时库存以下单页面为准。",
+      "promotion": {
+        "name": "PICO Space Pro 限量首销",
+        "start": "2026-12-02",
+        "end": "2026-12-06",
+        "regularCents": 1599900,
+        "conditions": "256 GB 每天限量 1,000 台，12 月 6 日 24:00 截止。"
+      }
+    }
+  ],
+  "checks": []
+}
