@@ -45,7 +45,7 @@ function dayChoice(kind, candidate, current) {
   if (kind === 'used' || kind === 'sold') {
     return (candidate.samples || 0) > (current.samples || 0);
   }
-  return candidate.checkedAt > current.checkedAt;
+  return (Date.parse(candidate.checkedAt) || 0) > (Date.parse(current.checkedAt) || 0);
 }
 
 export function dailySeries(points) {

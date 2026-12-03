@@ -183,18 +183,21 @@ function renderSources(points) {
     const point = latest.get(source.id);
     const checks = data.checks.filter(item => item.source === source.id &&
       (!item.product || item.product === activeProduct.id));
-    const check = checks.find(item => item.product) || checks.find(item => !item.product);
+    const check = checks.find(item => item.product);
+    const general = checks.find(item => !item.product);
+    const latestCheck = check && (!general || Date.parse(check.checkedAt) >= Date.parse(general.checkedAt))
+      ? check : general;
     const row = element('div', '', 'source-row');
     const title = element('div', '', 'event-head');
     const name = element('strong');
     name.append(link(source.name, point?.url || selected.get(source.id) || source.url));
     let status = point ? '有价格记录' : source.status;
-    if (check?.status === 'ok' && (check.product || point?.date === dateKey(new Date(check.checkedAt)))) status = '已更新';
-    if (check?.status === 'unavailable') status = check.note?.includes('尚未配置') ? '未接自动报价' : '最新检查未取价';
+    if (latestCheck?.status === 'ok' && (latestCheck.product || point?.date === dateKey(new Date(latestCheck.checkedAt)))) status = '已更新';
+    if (latestCheck?.status === 'unavailable') status = latestCheck.note?.includes('尚未配置') ? '未接自动报价' : '最新检查未取价';
     title.append(name, element('span', status, 'source-status'));
     const detail = [source.note];
     if (point) detail.push('上次报价 ' + point.date);
-    if (check?.note && (check.product || check.status === 'unavailable')) detail.push(check.note);
+    if (latestCheck?.note && (latestCheck.product || latestCheck.status === 'unavailable')) detail.push(latestCheck.note);
     row.append(title, element('p', detail.join(' '), 'muted'));
     grid.append(row);
   }
