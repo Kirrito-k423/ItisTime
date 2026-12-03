@@ -33,5 +33,72 @@
       }
     }
   ],
-  "checks": []
+  "checks": [
+    {
+      "source": "apple",
+      "checkedAt": "2026-12-03T16:29:53+08:00",
+      "status": "unavailable",
+      "note": "尚未配置获授权的自动报价入口。"
+    },
+    {
+      "source": "honor",
+      "checkedAt": "2026-12-03T16:29:53+08:00",
+      "status": "unavailable",
+      "note": "尚未配置获授权的自动报价入口。"
+    },
+    {
+      "source": "huawei",
+      "checkedAt": "2026-12-03T16:29:53+08:00",
+      "status": "unavailable",
+      "note": "尚未配置获授权的自动报价入口。"
+    },
+    {
+      "source": "jd",
+      "checkedAt": "2026-12-03T16:29:53+08:00",
+      "status": "unavailable",
+      "note": "尚未配置获授权的自动报价入口。"
+    },
+    {
+      "source": "nvidia",
+      "checkedAt": "2026-12-03T16:29:53+08:00",
+      "status": "unavailable",
+      "note": "尚未配置获授权的自动报价入口。"
+    },
+    {
+      "source": "pdd",
+      "checkedAt": "2026-12-03T16:29:53+08:00",
+      "status": "unavailable",
+      "note": "尚未配置获授权的自动报价入口。"
+    },
+    {
+      "source": "pico",
+      "checkedAt": "2026-12-03T16:29:53+08:00",
+      "status": "unavailable",
+      "note": "尚未配置获授权的自动报价入口。"
+    },
+    {
+      "source": "samsung",
+      "checkedAt": "2026-12-03T16:29:53+08:00",
+      "status": "unavailable",
+      "note": "尚未配置获授权的自动报价入口。"
+    },
+    {
+      "source": "taobao",
+      "checkedAt": "2026-12-03T16:29:53+08:00",
+      "status": "unavailable",
+      "note": "尚未配置获授权的自动报价入口。"
+    },
+    {
+      "source": "xianyu",
+      "checkedAt": "2026-12-03T16:29:53+08:00",
+      "status": "unavailable",
+      "note": "尚未配置获授权的自动报价入口。"
+    },
+    {
+      "source": "zhuanzhuan",
+      "checkedAt": "2026-12-03T16:29:53+08:00",
+      "status": "unavailable",
+      "note": "尚未配置获授权的自动报价入口。"
+    }
+  ]
 }
