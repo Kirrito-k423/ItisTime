@@ -21,11 +21,13 @@ GitHub Actions 在北京时间 08:17 和 20:17 运行，也支持手动执行。
 
 录入凭据后，在 `Price monitor and Pages` 工作流选择 `verify`，从实际采集环境检查 HTTPS、鉴权、数据结构和有报价的商品。日志只显示渠道、商品代号、价格类型和记录数。验证通过后将仓库 Actions Variable `ITISTIME_FEED_ENABLED` 设为 `true`，即可使用 `collect` 或定时调用导入有效报价。
 
-### 转转官方成交行情
+### 转转成交行情与挂牌价
 
-已验证三星 Galaxy Z Fold8 和荣耀 Magic V6 的 12 GB + 256 GB 版本。将有效的转转开发者 Token 保存为 Actions Secret `ZZ_MCP_TOKEN`，选择工作流的 `verify-zhuanzhuan` 检查凭据和返回规格。确认平台允许在公开网站保存和展示每日聚合成交区间后，将 Actions Variable `ITISTIME_ZZ_ENABLED` 设为 `true` 即可让日常采集使用该凭据。
+转转持续查询三星 Galaxy Z Fold8 和荣耀 Magic V6 的 12 GB + 256 GB 成交行情，以及 RTX 5070、RTX 5070 Ti、Apple Vision Pro M5 256 GB 和 PICO Space Pro 256 GB 的成交与在售报价。官方成交区间与挂牌价分别展示。显卡挂牌按具体板卡和成色汇总固定首屏样本，显示去重后的样本数。头显只接收符合跟踪型号、代际和容量的结果。
 
-成交记录使用官方最新一期区间，上下限按人民币分保存。横轴使用查询日期。接口当前没有返回成交起止日期、样本数或成色细分。当前公开看板仍以两项可核实的活动记录为种子数据。
+将有效的转转开发者 Token 保存为 Actions Secret `ZZ_MCP_TOKEN`，选择工作流的 `verify-zhuanzhuan` 检查凭据和返回规格。确认平台允许公开留存相应数据后，将 Actions Variable `ITISTIME_ZZ_ENABLED` 设为 `true` 即可让日常采集使用该凭据。
+
+成交记录使用官方最新一期区间，上下限按人民币分保存。横轴使用查询日期。成交接口当前没有返回成交起止日期、样本数或成色细分。
 
 ## 本地运行
 

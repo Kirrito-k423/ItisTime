@@ -59,7 +59,7 @@ h1 { font-size: clamp(2.65rem, 5vw, 3.75rem); font-weight: 800; line-height: 1.1
 .monitor-head h2 { font-size: clamp(1.5rem, 3vw, 2.15rem); letter-spacing: -.045em; line-height: 1.15; }
 .monitor-head .muted { margin-top: 7px; }
 .muted { color: var(--muted); font-size: 14px; line-height: 1.55; }
-.view-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; flex: 0 0 auto; }
+.view-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; flex: 0 0 auto; max-width: 100%; }
 .view-controls select { appearance: none; max-width: 170px; padding: 7px 27px 7px 10px; font-size: 14px; border: 1px solid var(--line); border-radius: 8px; background: linear-gradient(45deg, transparent 50%, var(--muted) 50%) calc(100% - 12px) 50% / 5px 5px no-repeat, linear-gradient(135deg, var(--muted) 50%, transparent 50%) calc(100% - 7px) 50% / 5px 5px no-repeat, white; }
 .segmented { display: inline-flex; gap: 2px; padding: 3px; border: 1px solid var(--line); background: #f4f6fa; border-radius: 9px; }
 .segmented button { padding: 6px 9px; border: 1px solid transparent; border-radius: 6px; background: transparent; color: var(--muted); font-size: 14px; white-space: nowrap; }

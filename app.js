@@ -175,7 +175,10 @@ function renderSources(points) {
   const latest = new Map();
   for (const point of points) {
     const previous = latest.get(point.source);
-    if (!previous || previous.date < point.date) latest.set(point.source, point);
+    if (!previous || previous.date < point.date || (previous.date === point.date
+      && (Date.parse(point.checkedAt) || 0) > (Date.parse(previous.checkedAt) || 0))) {
+      latest.set(point.source, point);
+    }
   }
   const grid = element('div', '', 'source-grid');
   for (const source of catalog.sources) {
@@ -187,17 +190,21 @@ function renderSources(points) {
     const general = checks.find(item => !item.product);
     const latestCheck = check && (!general || Date.parse(check.checkedAt) >= Date.parse(general.checkedAt))
       ? check : general;
+    const checkTime = Date.parse(latestCheck?.checkedAt);
+    const selectionUpdated = latestCheck?.status === 'ok' && point && Number.isFinite(checkTime)
+      && point.date === dateKey(new Date(checkTime)) && (!point.checkedAt || Date.parse(point.checkedAt) >= checkTime);
     const row = element('div', '', 'source-row');
     const title = element('div', '', 'event-head');
     const name = element('strong');
     name.append(link(source.name, point?.url || selected.get(source.id) || source.url));
     let status = point ? '有价格记录' : source.status;
-    if (latestCheck?.status === 'ok' && (latestCheck.product || point?.date === dateKey(new Date(latestCheck.checkedAt)))) status = '已更新';
+    if (selectionUpdated) status = '已更新';
+    else if (!point && latestCheck?.status === 'ok' && latestCheck.product) status = '当前规格待报价';
     if (latestCheck?.status === 'unavailable') status = latestCheck.note?.includes('尚未配置') ? '未接自动报价' : '最新检查未取价';
     title.append(name, element('span', status, 'source-status'));
     const detail = [source.note];
     if (point) detail.push('上次报价 ' + point.date);
-    if (latestCheck?.note && (latestCheck.product || latestCheck.status === 'unavailable')) detail.push(latestCheck.note);
+    if (latestCheck?.note && (latestCheck.status === 'unavailable' || (selectionUpdated && latestCheck.product))) detail.push(latestCheck.note);
     row.append(title, element('p', detail.join(' '), 'muted'));
     grid.append(row);
   }
@@ -361,8 +368,9 @@ function selectNearest(targetDay) {
 function render() {
   get('product-category').textContent = activeProduct.category;
   get('product-title').textContent = activeProduct.name;
-  get('product-detail').textContent = activeProduct.detail;
   const variant = get('variant').value;
+  get('product-detail').textContent = activeProduct.variantRequired && variant !== DEFAULT_VARIANT
+    ? activeProduct.detail + ' · 当前规格 ' + variant : activeProduct.detail;
   const points = productPoints().filter(point => !isUsed(point) || conditionOf(point) === get('condition').value);
   const reference = variant === DEFAULT_VARIANT || !activeProduct.reference?.comparable ? activeProduct.reference : null;
   const series = dailySeries(points);

@@ -290,7 +290,7 @@ def show_probe_results(points, current_day):
 def zhuanzhuan_feed(token, products, sources, now):
     from zz_prices import MARKET_MODELS, collect_market
 
-    enabled_products = {product for product, _ in MARKET_MODELS}
+    enabled_products = {target.product for target in MARKET_MODELS}
     if "zhuanzhuan" not in sources or not enabled_products <= products.keys():
         fail("转转", "目录缺少已绑定的渠道或固定规格。")
     data = collect_market(token, now)
@@ -306,7 +306,7 @@ def probe_zhuanzhuan(token, products, sources, now):
     for check in feed["checks"]:
         print(f"{check['product']}: {check['note']}")
     if not feed["points"]:
-        fail("转转", "没有通过型号和金额核对的成交区间。")
+        fail("转转", "没有通过型号和金额核对的报价。")
     show_probe_results(feed["points"], now.date().isoformat())
 
 

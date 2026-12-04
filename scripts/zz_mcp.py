@@ -120,9 +120,15 @@ class ZhuanzhuanMCP:
         self._request("notifications/initialized", notification=True)
         self.initialized = True
 
-    def market_price(self, params):
+    def _call_tool(self, name, params, failure_note):
         self.initialize()
-        result = self._request("tools/call", {"name": "market_price", "arguments": params})
+        result = self._request("tools/call", {"name": name, "arguments": params})
         if result.get("isError"):
-            raise MCPError("tool", "转转行情工具返回错误。")
+            raise MCPError("tool", failure_note)
         return result
+
+    def market_price(self, params):
+        return self._call_tool("market_price", params, "转转成交行情接口未返回区间。")
+
+    def search(self, params):
+        return self._call_tool("search", params, "转转在售搜索未返回结果。")

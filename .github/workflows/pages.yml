@@ -41,7 +41,7 @@ jobs:
           ITISTIME_FEED_URL: ${{ secrets.ITISTIME_FEED_URL }}
           ITISTIME_FEED_TOKEN: ${{ secrets.ITISTIME_FEED_TOKEN }}
         run: python3 scripts/collect.py --probe-feed
-      - name: Verify Zhuanzhuan market ranges
+      - name: Verify Zhuanzhuan prices
         if: inputs.mode == 'verify-zhuanzhuan'
         env:
           ZZ_MCP_TOKEN: ${{ secrets.ZZ_MCP_TOKEN }}
