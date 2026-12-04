@@ -31,74 +31,112 @@
         "regularCents": 1599900,
         "conditions": "256 GB 每天限量 1,000 台，12 月 6 日 24:00 截止。"
       }
+    },
+    {
+      "date": "2026-12-04",
+      "product": "honor-magic-v6",
+      "source": "zhuanzhuan",
+      "kind": "sold",
+      "cents": 703650,
+      "lowCents": 612700,
+      "highCents": 794600,
+      "url": "https://zz3.cn/1g684Z",
+      "checkedAt": "2026-12-04T10:51:24+08:00",
+      "note": "转转最新一期二手成交区间。记录日为查询日，接口未披露成交起止日期及样本数。"
+    },
+    {
+      "date": "2026-12-04",
+      "product": "samsung-fold8",
+      "source": "zhuanzhuan",
+      "kind": "sold",
+      "cents": 974050,
+      "lowCents": 937300,
+      "highCents": 1010800,
+      "url": "https://zz3.cn/1hg8OR",
+      "checkedAt": "2026-12-04T10:51:24+08:00",
+      "note": "转转最新一期二手成交区间。记录日为查询日，接口未披露成交起止日期及样本数。"
     }
   ],
   "checks": [
     {
       "source": "apple",
-      "checkedAt": "2026-12-03T16:29:53+08:00",
+      "checkedAt": "2026-12-04T10:51:24+08:00",
       "status": "unavailable",
       "note": "尚未配置获授权的自动报价入口。"
     },
     {
       "source": "honor",
-      "checkedAt": "2026-12-03T16:29:53+08:00",
+      "checkedAt": "2026-12-04T10:51:24+08:00",
       "status": "unavailable",
       "note": "尚未配置获授权的自动报价入口。"
     },
     {
       "source": "huawei",
-      "checkedAt": "2026-12-03T16:29:53+08:00",
+      "checkedAt": "2026-12-04T10:51:24+08:00",
       "status": "unavailable",
       "note": "尚未配置获授权的自动报价入口。"
     },
     {
       "source": "jd",
-      "checkedAt": "2026-12-03T16:29:53+08:00",
+      "checkedAt": "2026-12-04T10:51:24+08:00",
       "status": "unavailable",
       "note": "尚未配置获授权的自动报价入口。"
     },
     {
       "source": "nvidia",
-      "checkedAt": "2026-12-03T16:29:53+08:00",
+      "checkedAt": "2026-12-04T10:51:24+08:00",
       "status": "unavailable",
       "note": "尚未配置获授权的自动报价入口。"
     },
     {
       "source": "pdd",
-      "checkedAt": "2026-12-03T16:29:53+08:00",
+      "checkedAt": "2026-12-04T10:51:24+08:00",
       "status": "unavailable",
       "note": "尚未配置获授权的自动报价入口。"
     },
     {
       "source": "pico",
-      "checkedAt": "2026-12-03T16:29:53+08:00",
+      "checkedAt": "2026-12-04T10:51:24+08:00",
       "status": "unavailable",
       "note": "尚未配置获授权的自动报价入口。"
     },
     {
       "source": "samsung",
-      "checkedAt": "2026-12-03T16:29:53+08:00",
+      "checkedAt": "2026-12-04T10:51:24+08:00",
       "status": "unavailable",
       "note": "尚未配置获授权的自动报价入口。"
     },
     {
       "source": "taobao",
-      "checkedAt": "2026-12-03T16:29:53+08:00",
+      "checkedAt": "2026-12-04T10:51:24+08:00",
       "status": "unavailable",
       "note": "尚未配置获授权的自动报价入口。"
     },
     {
       "source": "xianyu",
-      "checkedAt": "2026-12-03T16:29:53+08:00",
+      "checkedAt": "2026-12-04T10:51:24+08:00",
       "status": "unavailable",
       "note": "尚未配置获授权的自动报价入口。"
     },
     {
       "source": "zhuanzhuan",
-      "checkedAt": "2026-12-03T16:29:53+08:00",
+      "checkedAt": "2026-12-04T10:51:24+08:00",
       "status": "unavailable",
       "note": "尚未配置获授权的自动报价入口。"
+    },
+    {
+      "source": "zhuanzhuan",
+      "product": "honor-magic-v6",
+      "checkedAt": "2026-12-04T10:51:24+08:00",
+      "status": "ok",
+      "note": "已取得固定规格的二手成交区间。"
+    },
+    {
+      "source": "zhuanzhuan",
+      "product": "samsung-fold8",
+      "checkedAt": "2026-12-04T10:51:24+08:00",
+      "status": "ok",
+      "note": "已取得固定规格的二手成交区间。"
     }
   ]
 }
