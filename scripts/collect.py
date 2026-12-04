@@ -7,9 +7,11 @@ import os
 import re
 import sys
 import tempfile
+from collections import Counter
 from datetime import date, datetime
 from http.client import HTTPException
 from pathlib import Path
+from urllib.error import HTTPError
 from urllib.parse import urlsplit
 from urllib.request import HTTPRedirectHandler, Request, build_opener
 from zoneinfo import ZoneInfo
@@ -36,8 +38,12 @@ SOURCE_DOMAINS = {
 }
 
 
+class DataValidationError(ValueError):
+    pass
+
+
 def fail(location, message):
-    raise ValueError(f"{location} {message}")
+    raise DataValidationError(f"{location} {message}")
 
 
 def object_at(value, location):
@@ -239,18 +245,52 @@ def verify_feed_sources(feed, current_day):
             fail("报价源", "不能发布未来的价格观测。")
 
 
+def authorized_feed(url, token, products, sources, current_day):
+    incoming = read_feed(url, token)
+    feed = validated_dataset(incoming, products, sources, "报价源")
+    verify_feed_sources(feed, current_day)
+    return feed
+
+
+def feed_settings():
+    return os.environ.get("ITISTIME_FEED_URL", "").strip(), os.environ.get("ITISTIME_FEED_TOKEN", "").strip()
+
+
+def probe_feed(products, sources, now):
+    url, token = feed_settings()
+    if not url:
+        fail("报价源", "缺少 Actions Secret ITISTIME_FEED_URL。")
+    current_day = now.date().isoformat()
+    try:
+        feed = authorized_feed(url, token, products, sources, current_day)
+    except HTTPError as error:
+        detail = "。请核对凭据、接口权限和过期时间。" if error.code in {401, 403} else "。"
+        fail("报价源", f"返回 HTTP {error.code}{detail}")
+    except (HTTPException, OSError):
+        fail("报价源", "连接失败。请确认 GitHub Actions 能通过 HTTPS 访问该地址。")
+    except DataValidationError:
+        raise
+    except (UnicodeError, ValueError):
+        fail("报价源", "未收到有效的 UTF-8 JSON 或网址格式无效。")
+
+    if not feed["points"]:
+        fail("报价源", "响应结构通过，但没有可验收的报价。请返回至少一个跟踪规格的价格点。")
+    by_series = Counter((point["source"], point["product"], point["kind"]) for point in feed["points"])
+    today_total = sum(point["date"] == current_day for point in feed["points"])
+    print(f"验证通过。共 {len(feed['points'])} 条报价，{today_total} 条为北京时间当日。")
+    for (source, product, kind), count in sorted(by_series.items()):
+        print(f"{source} / {product} / {kind}: {count}")
+    print("本次验证未写入历史或发布网页。")
+
+
 def collect_feed(products, sources, now):
-    url = os.environ.get("ITISTIME_FEED_URL", "").strip()
-    token = os.environ.get("ITISTIME_FEED_TOKEN", "").strip()
+    url, token = feed_settings()
     feed = {"points": [], "checks": []}
     current_day = now.date().isoformat()
     failure = "尚未配置获授权的自动报价入口。"
     if url:
         try:
-            incoming = read_feed(url, token)
-            candidate = validated_dataset(incoming, products, sources, "报价源")
-            verify_feed_sources(candidate, current_day)
-            feed = candidate
+            feed = authorized_feed(url, token, products, sources, current_day)
             failure = "本次报价入口没有返回该渠道的当日数据。"
         except (OSError, HTTPException, ValueError):
             failure = "本次报价入口请求失败或数据格式无效，已保留历史报价。"
@@ -306,11 +346,16 @@ def publish(path, dataset):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--check", action="store_true", help="离线验证目录、人工录入和已发布数据。")
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--check", action="store_true", help="离线验证目录、人工录入和已发布数据。")
+    mode.add_argument("--probe-feed", action="store_true", help="从当前运行环境验证报价源，无写入。")
     parser.add_argument("--data-dir", type=Path, default=DATA_DIR)
     args = parser.parse_args()
     try:
         products, sources = catalog_ids(read_json(args.data_dir / "catalog.json"))
+        if args.probe_feed:
+            probe_feed(products, sources, datetime.now(SHANGHAI))
+            return 0
         output = args.data_dir / "observations.json"
         manual = validated_dataset(read_json(args.data_dir / "manual.json"), products, sources, "manual")
         historical = validated_dataset(read_json(output), products, sources, "observations")

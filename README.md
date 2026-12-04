@@ -19,6 +19,8 @@ GitHub Actions 在北京时间 08:17 和 20:17 运行，也支持手动执行。
 
 自动接入使用仓库 Actions secrets 中的 `ITISTIME_FEED_URL` 和可选 `ITISTIME_FEED_TOKEN`。授权服务提供 UTF-8 HTTPS JSON，根对象有 `points` 和可选 `checks`。参考 [初始观察样本](data/manual.json)和[输入校验](scripts/collect.py)。报价的一组标识是北京时间日期、目录商品、渠道、价格类型、规格和二手品相。金额单位为人民币分。报价 URL 指向对应平台的公开证据。只有公开、可转发的价格、活动条件和摘要可进入公开仓库。
 
+录入凭据后，在 `Price monitor and Pages` 工作流选择 `verify`，从实际采集环境检查 HTTPS、鉴权、数据结构和有报价的商品。日志只显示渠道、商品代号、价格类型和记录数。验证通过后将仓库 Actions Variable `ITISTIME_FEED_ENABLED` 设为 `true`，即可使用 `collect` 或定时调用导入有效报价。
+
 当前种子价格来自两项公开活动证据，自动报价入口待配置。看板会标注各渠道状态。
 
 ## 本地运行

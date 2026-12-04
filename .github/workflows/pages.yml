@@ -4,6 +4,14 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+    inputs:
+      mode:
+        description: Collect and publish, or verify the HTTPS feed without writing data
+        type: choice
+        options:
+          - collect
+          - verify
+        default: collect
   schedule:
     # 08:17 and 20:17 in Asia/Shanghai.
     - cron: '17 0,12 * * *'
@@ -15,8 +23,25 @@ concurrency:
 permissions: {}
 
 jobs:
+  verify-feed:
+    if: github.ref == 'refs/heads/main' && github.event_name == 'workflow_dispatch' && inputs.mode == 'verify'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
+    permissions:
+      contents: read
+    steps:
+      - name: Check out main
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Verify the configured HTTPS feed
+        env:
+          ITISTIME_FEED_URL: ${{ secrets.ITISTIME_FEED_URL }}
+          ITISTIME_FEED_TOKEN: ${{ secrets.ITISTIME_FEED_TOKEN }}
+        run: python3 scripts/collect.py --probe-feed
+
   collect:
-    if: github.ref == 'refs/heads/main' && github.event_name != 'push'
+    if: github.ref == 'refs/heads/main' && (github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.mode == 'collect'))
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     permissions:
@@ -29,8 +54,8 @@ jobs:
 
       - name: Collect prices
         env:
-          ITISTIME_FEED_URL: ${{ secrets.ITISTIME_FEED_URL }}
-          ITISTIME_FEED_TOKEN: ${{ secrets.ITISTIME_FEED_TOKEN }}
+          ITISTIME_FEED_URL: ${{ vars.ITISTIME_FEED_ENABLED == 'true' && secrets.ITISTIME_FEED_URL || '' }}
+          ITISTIME_FEED_TOKEN: ${{ vars.ITISTIME_FEED_ENABLED == 'true' && secrets.ITISTIME_FEED_TOKEN || '' }}
         run: python3 scripts/collect.py
 
       - name: Validate and commit changed observations
