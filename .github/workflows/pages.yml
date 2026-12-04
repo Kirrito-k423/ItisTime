@@ -6,11 +6,12 @@ on:
   workflow_dispatch:
     inputs:
       mode:
-        description: Collect and publish, or verify the HTTPS feed without writing data
+        description: Collect and publish, or verify a source without writing data
         type: choice
         options:
           - collect
           - verify
+          - verify-zhuanzhuan
         default: collect
   schedule:
     # 08:17 and 20:17 in Asia/Shanghai.
@@ -24,7 +25,7 @@ permissions: {}
 
 jobs:
   verify-feed:
-    if: github.ref == 'refs/heads/main' && github.event_name == 'workflow_dispatch' && inputs.mode == 'verify'
+    if: github.ref == 'refs/heads/main' && github.event_name == 'workflow_dispatch' && (inputs.mode == 'verify' || inputs.mode == 'verify-zhuanzhuan')
     runs-on: ubuntu-24.04
     timeout-minutes: 3
     permissions:
@@ -35,10 +36,16 @@ jobs:
         with:
           persist-credentials: false
       - name: Verify the configured HTTPS feed
+        if: inputs.mode == 'verify'
         env:
           ITISTIME_FEED_URL: ${{ secrets.ITISTIME_FEED_URL }}
           ITISTIME_FEED_TOKEN: ${{ secrets.ITISTIME_FEED_TOKEN }}
         run: python3 scripts/collect.py --probe-feed
+      - name: Verify Zhuanzhuan market ranges
+        if: inputs.mode == 'verify-zhuanzhuan'
+        env:
+          ZZ_MCP_TOKEN: ${{ secrets.ZZ_MCP_TOKEN }}
+        run: python3 scripts/collect.py --probe-zhuanzhuan
 
   collect:
     if: github.ref == 'refs/heads/main' && (github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.mode == 'collect'))
@@ -56,6 +63,7 @@ jobs:
         env:
           ITISTIME_FEED_URL: ${{ vars.ITISTIME_FEED_ENABLED == 'true' && secrets.ITISTIME_FEED_URL || '' }}
           ITISTIME_FEED_TOKEN: ${{ vars.ITISTIME_FEED_ENABLED == 'true' && secrets.ITISTIME_FEED_TOKEN || '' }}
+          ZZ_MCP_TOKEN: ${{ vars.ITISTIME_ZZ_ENABLED == 'true' && secrets.ZZ_MCP_TOKEN || '' }}
         run: python3 scripts/collect.py
 
       - name: Validate and commit changed observations

@@ -34,7 +34,7 @@ SOURCE_DOMAINS = {
     "samsung": ("samsung.com.cn",),
     "taobao": ("taobao.com", "tmall.com"),
     "xianyu": ("goofish.com", "2.taobao.com"),
-    "zhuanzhuan": ("zhuanzhuan.com",),
+    "zhuanzhuan": ("zhuanzhuan.com", "zz3.cn"),
 }
 
 
@@ -275,12 +275,39 @@ def probe_feed(products, sources, now):
 
     if not feed["points"]:
         fail("报价源", "响应结构通过，但没有可验收的报价。请返回至少一个跟踪规格的价格点。")
-    by_series = Counter((point["source"], point["product"], point["kind"]) for point in feed["points"])
-    today_total = sum(point["date"] == current_day for point in feed["points"])
-    print(f"验证通过。共 {len(feed['points'])} 条报价，{today_total} 条为北京时间当日。")
+    show_probe_results(feed["points"], current_day)
+
+
+def show_probe_results(points, current_day):
+    by_series = Counter((point["source"], point["product"], point["kind"]) for point in points)
+    today_total = sum(point["date"] == current_day for point in points)
+    print(f"验证通过。共 {len(points)} 条报价，{today_total} 条为北京时间当日。")
     for (source, product, kind), count in sorted(by_series.items()):
         print(f"{source} / {product} / {kind}: {count}")
     print("本次验证未写入历史或发布网页。")
+
+
+def zhuanzhuan_feed(token, products, sources, now):
+    from zz_prices import MARKET_MODELS, collect_market
+
+    enabled_products = {product for product, _ in MARKET_MODELS}
+    if "zhuanzhuan" not in sources or not enabled_products <= products.keys():
+        fail("转转", "目录缺少已绑定的渠道或固定规格。")
+    data = collect_market(token, now)
+    validated = validated_dataset(data, products, sources, "转转")
+    verify_feed_sources(validated, now.date().isoformat())
+    return validated
+
+
+def probe_zhuanzhuan(token, products, sources, now):
+    if not token:
+        fail("转转", "缺少 Actions Secret ZZ_MCP_TOKEN。")
+    feed = zhuanzhuan_feed(token, products, sources, now)
+    for check in feed["checks"]:
+        print(f"{check['product']}: {check['note']}")
+    if not feed["points"]:
+        fail("转转", "没有通过型号和金额核对的成交区间。")
+    show_probe_results(feed["points"], now.date().isoformat())
 
 
 def collect_feed(products, sources, now):
@@ -310,10 +337,10 @@ def collect_feed(products, sources, now):
     return {"points": feed["points"], "checks": current_checks + list(remote_checks.values())}
 
 
-def merge_datasets(historical, manual, fresh):
-    points = {point_key(point): point for dataset in (historical, manual, fresh) for point in dataset["points"]}
+def merge_datasets(*datasets):
+    points = {point_key(point): point for dataset in datasets for point in dataset["points"]}
     checks = {}
-    for dataset in (historical, manual, fresh):
+    for dataset in datasets:
         for check in dataset["checks"]:
             key = check_key(check)
             last = checks.get(key)
@@ -349,12 +376,18 @@ def main():
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument("--check", action="store_true", help="离线验证目录、人工录入和已发布数据。")
     mode.add_argument("--probe-feed", action="store_true", help="从当前运行环境验证报价源，无写入。")
+    mode.add_argument("--probe-zhuanzhuan", action="store_true", help="验证转转固定规格成交价，无写入。")
     parser.add_argument("--data-dir", type=Path, default=DATA_DIR)
     args = parser.parse_args()
     try:
         products, sources = catalog_ids(read_json(args.data_dir / "catalog.json"))
+        now = datetime.now(SHANGHAI)
+        zz_token = os.environ.get("ZZ_MCP_TOKEN", "").strip()
         if args.probe_feed:
-            probe_feed(products, sources, datetime.now(SHANGHAI))
+            probe_feed(products, sources, now)
+            return 0
+        if args.probe_zhuanzhuan:
+            probe_zhuanzhuan(zz_token, products, sources, now)
             return 0
         output = args.data_dir / "observations.json"
         manual = validated_dataset(read_json(args.data_dir / "manual.json"), products, sources, "manual")
@@ -362,7 +395,17 @@ def main():
         if args.check:
             print(f"数据校验通过，{len(products)} 件商品，{len(historical['points'])} 条已发布观测。")
             return 0
-        fresh = collect_feed(products, sources, datetime.now(SHANGHAI))
+        fresh = collect_feed(products, sources, now)
+        if zz_token and "zhuanzhuan" in sources:
+            try:
+                zz_feed = zhuanzhuan_feed(zz_token, products, sources, now)
+            except DataValidationError as error:
+                print(f"转转数据未写入：{error}", file=sys.stderr)
+                zz_feed = {"points": [], "checks": [{
+                    "source": "zhuanzhuan", "status": "unavailable",
+                    "checkedAt": now.isoformat(timespec="seconds"), "note": "转转响应未通过目录或价格校验。",
+                }]}
+            fresh = merge_datasets(fresh, zz_feed)
         merged = merge_datasets(historical, manual, fresh)
         if merged != historical:
             publish(output, merged)
