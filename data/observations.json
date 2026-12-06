@@ -423,11 +423,11 @@
       "product": "honor-magic-v6",
       "source": "zhuanzhuan",
       "kind": "sold",
-      "cents": 686400,
+      "cents": 686900,
       "lowCents": 612700,
-      "highCents": 760100,
+      "highCents": 761100,
       "url": "https://zz3.cn/1g684Z",
-      "checkedAt": "2026-12-06T04:40:53+08:00",
+      "checkedAt": "2026-12-06T15:47:48+08:00",
       "note": "转转最新一期二手成交区间。记录日为查询日，接口未披露成交起止日期及样本数。"
     },
     {
@@ -436,9 +436,9 @@
       "source": "zhuanzhuan",
       "kind": "used",
       "cents": 633800,
-      "url": "https://zz3.cn/1hsG6G",
+      "url": "https://zz3.cn/1hteeF",
       "condition": "95A",
-      "checkedAt": "2026-12-06T04:40:53+08:00",
+      "checkedAt": "2026-12-06T15:47:48+08:00",
       "samples": 1,
       "note": "转转本次检索的同规格、同品相在售挂牌价中位数。链接为一条挂牌样本。",
       "variant": "七彩虹 RTX 5070 战斧 豪华版"
@@ -462,9 +462,9 @@
       "source": "zhuanzhuan",
       "kind": "used",
       "cents": 958800,
-      "url": "https://zz3.cn/1hsG6E",
+      "url": "https://zz3.cn/1hteeC",
       "condition": "99A",
-      "checkedAt": "2026-12-06T04:40:53+08:00",
+      "checkedAt": "2026-12-06T15:47:48+08:00",
       "samples": 1,
       "note": "转转本次检索的同规格、同品相在售挂牌价中位数。链接为一条挂牌样本。",
       "variant": "华硕 RTX 5070 PRIME"
@@ -474,10 +474,36 @@
       "product": "rtx-5070",
       "source": "zhuanzhuan",
       "kind": "used",
-      "cents": 728800,
-      "url": "https://zz3.cn/1hsG6C",
+      "cents": 708800,
+      "url": "https://zz3.cn/1hteeG",
       "condition": "95A",
-      "checkedAt": "2026-12-06T04:40:53+08:00",
+      "checkedAt": "2026-12-06T15:47:48+08:00",
+      "samples": 1,
+      "note": "转转本次检索的同规格、同品相在售挂牌价中位数。链接为一条挂牌样本。",
+      "variant": "微星 RTX 5070 SHADOW 2X OC"
+    },
+    {
+      "date": "2026-12-06",
+      "product": "rtx-5070",
+      "source": "zhuanzhuan",
+      "kind": "used",
+      "cents": 708800,
+      "url": "https://zz3.cn/1hteeH",
+      "condition": "95A",
+      "checkedAt": "2026-12-06T15:47:48+08:00",
+      "samples": 1,
+      "note": "转转本次检索的同规格、同品相在售挂牌价中位数。链接为一条挂牌样本。",
+      "variant": "微星 RTX 5070 VENTUS 2X OC"
+    },
+    {
+      "date": "2026-12-06",
+      "product": "rtx-5070",
+      "source": "zhuanzhuan",
+      "kind": "used",
+      "cents": 728800,
+      "url": "https://zz3.cn/1hteez",
+      "condition": "95A",
+      "checkedAt": "2026-12-06T15:47:48+08:00",
       "samples": 1,
       "note": "转转本次检索的同规格、同品相在售挂牌价中位数。链接为一条挂牌样本。",
       "variant": "技嘉 RTX 5070 EAGLE OC SFF"
@@ -488,9 +514,9 @@
       "source": "zhuanzhuan",
       "kind": "used",
       "cents": 684800,
-      "url": "https://zz3.cn/1hsG6A",
+      "url": "https://zz3.cn/1hteey",
       "condition": "95A",
-      "checkedAt": "2026-12-06T04:40:53+08:00",
+      "checkedAt": "2026-12-06T15:47:48+08:00",
       "samples": 2,
       "note": "转转本次检索的同规格、同品相在售挂牌价中位数。链接为一条挂牌样本。",
       "variant": "映众 RTX 5070 曜夜"
@@ -501,9 +527,9 @@
       "source": "zhuanzhuan",
       "kind": "used",
       "cents": 725800,
-      "url": "https://zz3.cn/1hsG6H",
+      "url": "https://zz3.cn/1hteeD",
       "condition": "95A",
-      "checkedAt": "2026-12-06T04:40:53+08:00",
+      "checkedAt": "2026-12-06T15:47:48+08:00",
       "samples": 1,
       "note": "转转本次检索的同规格、同品相在售挂牌价中位数。链接为一条挂牌样本。",
       "variant": "耕升 RTX 5070 追风OC"
@@ -514,9 +540,9 @@
       "source": "zhuanzhuan",
       "kind": "used",
       "cents": 1086800,
-      "url": "https://zz3.cn/1hsG5Z",
+      "url": "https://zz3.cn/1hteeg",
       "condition": "95A",
-      "checkedAt": "2026-12-06T04:40:53+08:00",
+      "checkedAt": "2026-12-06T15:47:48+08:00",
       "samples": 1,
       "note": "转转本次检索的同规格、同品相在售挂牌价中位数。链接为一条挂牌样本。",
       "variant": "微星 RTX 5070 Ti INSPIRE 3X OC"
@@ -527,9 +553,9 @@
       "source": "zhuanzhuan",
       "kind": "used",
       "cents": 1098800,
-      "url": "https://zz3.cn/1hsG60",
+      "url": "https://zz3.cn/1hteef",
       "condition": "95A",
-      "checkedAt": "2026-12-06T04:40:53+08:00",
+      "checkedAt": "2026-12-06T15:47:48+08:00",
       "samples": 1,
       "note": "转转本次检索的同规格、同品相在售挂牌价中位数。链接为一条挂牌样本。",
       "variant": "技嘉 RTX 5070 Ti AERO OC"
@@ -539,120 +565,120 @@
       "product": "samsung-fold8",
       "source": "zhuanzhuan",
       "kind": "sold",
-      "cents": 1008050,
-      "lowCents": 932800,
-      "highCents": 1083300,
+      "cents": 960050,
+      "lowCents": 909300,
+      "highCents": 1010800,
       "url": "https://zz3.cn/1hg8OR",
-      "checkedAt": "2026-12-06T04:40:53+08:00",
+      "checkedAt": "2026-12-06T15:47:48+08:00",
       "note": "转转最新一期二手成交区间。记录日为查询日，接口未披露成交起止日期及样本数。"
     }
   ],
   "checks": [
     {
       "source": "apple",
-      "checkedAt": "2026-12-06T04:40:53+08:00",
+      "checkedAt": "2026-12-06T15:47:48+08:00",
       "status": "unavailable",
       "note": "尚未配置获授权的自动报价入口。"
     },
     {
       "source": "honor",
-      "checkedAt": "2026-12-06T04:40:53+08:00",
+      "checkedAt": "2026-12-06T15:47:48+08:00",
       "status": "unavailable",
       "note": "尚未配置获授权的自动报价入口。"
     },
     {
       "source": "huawei",
-      "checkedAt": "2026-12-06T04:40:53+08:00",
+      "checkedAt": "2026-12-06T15:47:48+08:00",
       "status": "unavailable",
       "note": "尚未配置获授权的自动报价入口。"
     },
     {
       "source": "jd",
-      "checkedAt": "2026-12-06T04:40:53+08:00",
+      "checkedAt": "2026-12-06T15:47:48+08:00",
       "status": "unavailable",
       "note": "尚未配置获授权的自动报价入口。"
     },
     {
       "source": "nvidia",
-      "checkedAt": "2026-12-06T04:40:53+08:00",
+      "checkedAt": "2026-12-06T15:47:48+08:00",
       "status": "unavailable",
       "note": "尚未配置获授权的自动报价入口。"
     },
     {
       "source": "pdd",
-      "checkedAt": "2026-12-06T04:40:53+08:00",
+      "checkedAt": "2026-12-06T15:47:48+08:00",
       "status": "unavailable",
       "note": "尚未配置获授权的自动报价入口。"
     },
     {
       "source": "pico",
-      "checkedAt": "2026-12-06T04:40:53+08:00",
+      "checkedAt": "2026-12-06T15:47:48+08:00",
       "status": "unavailable",
       "note": "尚未配置获授权的自动报价入口。"
     },
     {
       "source": "samsung",
-      "checkedAt": "2026-12-06T04:40:53+08:00",
+      "checkedAt": "2026-12-06T15:47:48+08:00",
       "status": "unavailable",
       "note": "尚未配置获授权的自动报价入口。"
     },
     {
       "source": "taobao",
-      "checkedAt": "2026-12-06T04:40:53+08:00",
+      "checkedAt": "2026-12-06T15:47:48+08:00",
       "status": "unavailable",
       "note": "尚未配置获授权的自动报价入口。"
     },
     {
       "source": "xianyu",
-      "checkedAt": "2026-12-06T04:40:53+08:00",
+      "checkedAt": "2026-12-06T15:47:48+08:00",
       "status": "unavailable",
       "note": "尚未配置获授权的自动报价入口。"
     },
     {
       "source": "zhuanzhuan",
-      "checkedAt": "2026-12-06T04:40:53+08:00",
+      "checkedAt": "2026-12-06T15:47:48+08:00",
       "status": "unavailable",
       "note": "尚未配置获授权的自动报价入口。"
     },
     {
       "source": "zhuanzhuan",
       "product": "honor-magic-v6",
-      "checkedAt": "2026-12-06T04:40:53+08:00",
+      "checkedAt": "2026-12-06T15:47:48+08:00",
       "status": "ok",
       "note": "已取得匹配规格的二手成交区间。"
     },
     {
       "source": "zhuanzhuan",
       "product": "pico-space-pro",
-      "checkedAt": "2026-12-06T04:40:53+08:00",
+      "checkedAt": "2026-12-06T15:47:48+08:00",
       "status": "unavailable",
       "note": "转转成交行情接口未返回区间。 本次在售搜索未找到匹配规格的商品。"
     },
     {
       "source": "zhuanzhuan",
       "product": "rtx-5070",
-      "checkedAt": "2026-12-06T04:40:53+08:00",
+      "checkedAt": "2026-12-06T15:47:48+08:00",
       "status": "ok",
       "note": "转转成交行情接口未返回区间。 已记录同规格在售挂牌价。"
     },
     {
       "source": "zhuanzhuan",
       "product": "rtx-5070-ti",
-      "checkedAt": "2026-12-06T04:40:53+08:00",
+      "checkedAt": "2026-12-06T15:47:48+08:00",
       "status": "ok",
       "note": "转转成交行情接口未返回区间。 已记录同规格在售挂牌价。"
     },
     {
       "source": "zhuanzhuan",
       "product": "samsung-fold8",
-      "checkedAt": "2026-12-06T04:40:53+08:00",
+      "checkedAt": "2026-12-06T15:47:48+08:00",
       "status": "ok",
       "note": "已取得匹配规格的二手成交区间。"
     },
     {
       "source": "zhuanzhuan",
       "product": "vision-pro",
-      "checkedAt": "2026-12-06T04:40:53+08:00",
+      "checkedAt": "2026-12-06T15:47:48+08:00",
       "status": "unavailable",
       "note": "转转成交行情接口未返回区间。 本次在售搜索未找到匹配规格的商品。"
     }
