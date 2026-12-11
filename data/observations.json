@@ -1114,111 +1114,111 @@
   "checks": [
     {
       "source": "apple",
-      "checkedAt": "2026-12-10T11:19:32+08:00",
+      "checkedAt": "2026-12-11T13:58:17+08:00",
       "status": "unavailable",
       "note": "尚未配置获授权的自动报价入口。"
     },
     {
       "source": "honor",
-      "checkedAt": "2026-12-10T11:19:32+08:00",
+      "checkedAt": "2026-12-11T13:58:17+08:00",
       "status": "unavailable",
       "note": "尚未配置获授权的自动报价入口。"
     },
     {
       "source": "huawei",
-      "checkedAt": "2026-12-10T11:19:32+08:00",
+      "checkedAt": "2026-12-11T13:58:17+08:00",
       "status": "unavailable",
       "note": "尚未配置获授权的自动报价入口。"
     },
     {
       "source": "jd",
-      "checkedAt": "2026-12-10T11:19:32+08:00",
+      "checkedAt": "2026-12-11T13:58:17+08:00",
       "status": "unavailable",
       "note": "尚未配置获授权的自动报价入口。"
     },
     {
       "source": "nvidia",
-      "checkedAt": "2026-12-10T11:19:32+08:00",
+      "checkedAt": "2026-12-11T13:58:17+08:00",
       "status": "unavailable",
       "note": "尚未配置获授权的自动报价入口。"
     },
     {
       "source": "pdd",
-      "checkedAt": "2026-12-10T11:19:32+08:00",
+      "checkedAt": "2026-12-11T13:58:17+08:00",
       "status": "unavailable",
       "note": "尚未配置获授权的自动报价入口。"
     },
     {
       "source": "pico",
-      "checkedAt": "2026-12-10T11:19:32+08:00",
+      "checkedAt": "2026-12-11T13:58:17+08:00",
       "status": "unavailable",
       "note": "尚未配置获授权的自动报价入口。"
     },
     {
       "source": "samsung",
-      "checkedAt": "2026-12-10T11:19:32+08:00",
+      "checkedAt": "2026-12-11T13:58:17+08:00",
       "status": "unavailable",
       "note": "尚未配置获授权的自动报价入口。"
     },
     {
       "source": "taobao",
-      "checkedAt": "2026-12-10T11:19:32+08:00",
+      "checkedAt": "2026-12-11T13:58:17+08:00",
       "status": "unavailable",
       "note": "尚未配置获授权的自动报价入口。"
     },
     {
       "source": "xianyu",
-      "checkedAt": "2026-12-10T11:19:32+08:00",
+      "checkedAt": "2026-12-11T13:58:17+08:00",
       "status": "unavailable",
       "note": "尚未配置获授权的自动报价入口。"
     },
     {
       "source": "zhuanzhuan",
-      "checkedAt": "2026-12-10T11:19:32+08:00",
+      "checkedAt": "2026-12-11T13:58:17+08:00",
       "status": "unavailable",
       "note": "尚未配置获授权的自动报价入口。"
     },
     {
       "source": "zhuanzhuan",
       "product": "honor-magic-v6",
-      "checkedAt": "2026-12-10T11:19:32+08:00",
-      "status": "ok",
-      "note": "已取得匹配规格的二手成交区间。"
+      "checkedAt": "2026-12-11T13:58:17+08:00",
+      "status": "unavailable",
+      "note": "转转成交行情接口未返回区间。"
     },
     {
       "source": "zhuanzhuan",
       "product": "pico-space-pro",
-      "checkedAt": "2026-12-10T11:19:32+08:00",
+      "checkedAt": "2026-12-11T13:58:17+08:00",
       "status": "unavailable",
-      "note": "转转成交行情接口未返回区间。 本次在售搜索未找到匹配规格的商品。"
+      "note": "转转成交行情接口未返回区间。 转转在售搜索未返回结果。"
     },
     {
       "source": "zhuanzhuan",
       "product": "rtx-5070",
-      "checkedAt": "2026-12-10T11:19:32+08:00",
-      "status": "ok",
-      "note": "转转成交行情接口未返回区间。 已记录同规格在售挂牌价。"
+      "checkedAt": "2026-12-11T13:58:17+08:00",
+      "status": "unavailable",
+      "note": "转转成交行情接口未返回区间。 转转在售搜索未返回结果。"
     },
     {
       "source": "zhuanzhuan",
       "product": "rtx-5070-ti",
-      "checkedAt": "2026-12-10T11:19:32+08:00",
-      "status": "ok",
-      "note": "转转成交行情接口未返回区间。 已记录同规格在售挂牌价。"
+      "checkedAt": "2026-12-11T13:58:17+08:00",
+      "status": "unavailable",
+      "note": "转转成交行情接口未返回区间。 转转在售搜索未返回结果。"
     },
     {
       "source": "zhuanzhuan",
       "product": "samsung-fold8",
-      "checkedAt": "2026-12-10T11:19:32+08:00",
-      "status": "ok",
-      "note": "已取得匹配规格的二手成交区间。"
+      "checkedAt": "2026-12-11T13:58:17+08:00",
+      "status": "unavailable",
+      "note": "转转成交行情接口未返回区间。"
     },
     {
       "source": "zhuanzhuan",
       "product": "vision-pro",
-      "checkedAt": "2026-12-10T11:19:32+08:00",
+      "checkedAt": "2026-12-11T13:58:17+08:00",
       "status": "unavailable",
-      "note": "转转成交行情接口未返回区间。 本次在售搜索未找到匹配规格的商品。"
+      "note": "转转成交行情接口未返回区间。 转转在售搜索未返回结果。"
     }
   ]
 }
