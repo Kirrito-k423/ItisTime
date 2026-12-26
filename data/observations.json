@@ -1660,11 +1660,11 @@
       "product": "honor-magic-v6",
       "source": "zhuanzhuan",
       "kind": "sold",
-      "cents": 728100,
-      "lowCents": 677400,
-      "highCents": 778800,
+      "cents": 721050,
+      "lowCents": 663800,
+      "highCents": 778300,
       "url": "https://zz3.cn/1g684Z",
-      "checkedAt": "2026-12-26T02:49:31+08:00",
+      "checkedAt": "2026-12-26T14:11:30+08:00",
       "note": "转转最新一期二手成交区间。记录日为查询日，接口未披露成交起止日期及样本数。"
     },
     {
@@ -1672,120 +1672,120 @@
       "product": "samsung-fold8",
       "source": "zhuanzhuan",
       "kind": "sold",
-      "cents": 958600,
-      "lowCents": 889300,
-      "highCents": 1027900,
+      "cents": 944800,
+      "lowCents": 880800,
+      "highCents": 1008800,
       "url": "https://zz3.cn/1hg8OR",
-      "checkedAt": "2026-12-26T02:49:31+08:00",
+      "checkedAt": "2026-12-26T14:11:30+08:00",
       "note": "转转最新一期二手成交区间。记录日为查询日，接口未披露成交起止日期及样本数。"
     }
   ],
   "checks": [
     {
       "source": "apple",
-      "checkedAt": "2026-12-26T02:49:31+08:00",
+      "checkedAt": "2026-12-26T14:11:30+08:00",
       "status": "unavailable",
       "note": "尚未配置获授权的自动报价入口。"
     },
     {
       "source": "honor",
-      "checkedAt": "2026-12-26T02:49:31+08:00",
+      "checkedAt": "2026-12-26T14:11:30+08:00",
       "status": "unavailable",
       "note": "尚未配置获授权的自动报价入口。"
     },
     {
       "source": "huawei",
-      "checkedAt": "2026-12-26T02:49:31+08:00",
+      "checkedAt": "2026-12-26T14:11:30+08:00",
       "status": "unavailable",
       "note": "尚未配置获授权的自动报价入口。"
     },
     {
       "source": "jd",
-      "checkedAt": "2026-12-26T02:49:31+08:00",
+      "checkedAt": "2026-12-26T14:11:30+08:00",
       "status": "unavailable",
       "note": "尚未配置获授权的自动报价入口。"
     },
     {
       "source": "nvidia",
-      "checkedAt": "2026-12-26T02:49:31+08:00",
+      "checkedAt": "2026-12-26T14:11:30+08:00",
       "status": "unavailable",
       "note": "尚未配置获授权的自动报价入口。"
     },
     {
       "source": "pdd",
-      "checkedAt": "2026-12-26T02:49:31+08:00",
+      "checkedAt": "2026-12-26T14:11:30+08:00",
       "status": "unavailable",
       "note": "尚未配置获授权的自动报价入口。"
     },
     {
       "source": "pico",
-      "checkedAt": "2026-12-26T02:49:31+08:00",
+      "checkedAt": "2026-12-26T14:11:30+08:00",
       "status": "unavailable",
       "note": "尚未配置获授权的自动报价入口。"
     },
     {
       "source": "samsung",
-      "checkedAt": "2026-12-26T02:49:31+08:00",
+      "checkedAt": "2026-12-26T14:11:30+08:00",
       "status": "unavailable",
       "note": "尚未配置获授权的自动报价入口。"
     },
     {
       "source": "taobao",
-      "checkedAt": "2026-12-26T02:49:31+08:00",
+      "checkedAt": "2026-12-26T14:11:30+08:00",
       "status": "unavailable",
       "note": "尚未配置获授权的自动报价入口。"
     },
     {
       "source": "xianyu",
-      "checkedAt": "2026-12-26T02:49:31+08:00",
+      "checkedAt": "2026-12-26T14:11:30+08:00",
       "status": "unavailable",
       "note": "尚未配置获授权的自动报价入口。"
     },
     {
       "source": "zhuanzhuan",
-      "checkedAt": "2026-12-26T02:49:31+08:00",
+      "checkedAt": "2026-12-26T14:11:30+08:00",
       "status": "unavailable",
       "note": "尚未配置获授权的自动报价入口。"
     },
     {
       "source": "zhuanzhuan",
       "product": "honor-magic-v6",
-      "checkedAt": "2026-12-26T02:49:31+08:00",
+      "checkedAt": "2026-12-26T14:11:30+08:00",
       "status": "ok",
       "note": "已取得匹配规格的二手成交区间。"
     },
     {
       "source": "zhuanzhuan",
       "product": "pico-space-pro",
-      "checkedAt": "2026-12-26T02:49:31+08:00",
+      "checkedAt": "2026-12-26T14:11:30+08:00",
       "status": "unavailable",
       "note": "转转成交行情接口未返回区间。 本次在售搜索未找到匹配规格的商品。"
     },
     {
       "source": "zhuanzhuan",
       "product": "rtx-5070",
-      "checkedAt": "2026-12-26T02:49:31+08:00",
+      "checkedAt": "2026-12-26T14:11:30+08:00",
       "status": "unavailable",
       "note": "转转成交行情接口未返回区间。 本次在售搜索未找到匹配规格的商品。"
     },
     {
       "source": "zhuanzhuan",
       "product": "rtx-5070-ti",
-      "checkedAt": "2026-12-26T02:49:31+08:00",
+      "checkedAt": "2026-12-26T14:11:30+08:00",
       "status": "unavailable",
       "note": "转转成交行情接口未返回区间。 本次在售搜索未找到匹配规格的商品。"
     },
     {
       "source": "zhuanzhuan",
       "product": "samsung-fold8",
-      "checkedAt": "2026-12-26T02:49:31+08:00",
+      "checkedAt": "2026-12-26T14:11:30+08:00",
       "status": "ok",
       "note": "已取得匹配规格的二手成交区间。"
     },
     {
       "source": "zhuanzhuan",
       "product": "vision-pro",
-      "checkedAt": "2026-12-26T02:49:31+08:00",
+      "checkedAt": "2026-12-26T14:11:30+08:00",
       "status": "unavailable",
       "note": "转转成交行情接口未返回区间。 本次在售搜索未找到匹配规格的商品。"
     }
