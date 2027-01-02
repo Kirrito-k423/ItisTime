@@ -1851,109 +1851,109 @@
   "checks": [
     {
       "source": "apple",
-      "checkedAt": "2027-01-02T04:01:10+08:00",
+      "checkedAt": "2027-01-02T14:44:27+08:00",
       "status": "unavailable",
       "note": "尚未配置获授权的自动报价入口。"
     },
     {
       "source": "honor",
-      "checkedAt": "2027-01-02T04:01:10+08:00",
+      "checkedAt": "2027-01-02T14:44:27+08:00",
       "status": "unavailable",
       "note": "尚未配置获授权的自动报价入口。"
     },
     {
       "source": "huawei",
-      "checkedAt": "2027-01-02T04:01:10+08:00",
+      "checkedAt": "2027-01-02T14:44:27+08:00",
       "status": "unavailable",
       "note": "尚未配置获授权的自动报价入口。"
     },
     {
       "source": "jd",
-      "checkedAt": "2027-01-02T04:01:10+08:00",
+      "checkedAt": "2027-01-02T14:44:27+08:00",
       "status": "unavailable",
       "note": "尚未配置获授权的自动报价入口。"
     },
     {
       "source": "nvidia",
-      "checkedAt": "2027-01-02T04:01:10+08:00",
+      "checkedAt": "2027-01-02T14:44:27+08:00",
       "status": "unavailable",
       "note": "尚未配置获授权的自动报价入口。"
     },
     {
       "source": "pdd",
-      "checkedAt": "2027-01-02T04:01:10+08:00",
+      "checkedAt": "2027-01-02T14:44:27+08:00",
       "status": "unavailable",
       "note": "尚未配置获授权的自动报价入口。"
     },
     {
       "source": "pico",
-      "checkedAt": "2027-01-02T04:01:10+08:00",
+      "checkedAt": "2027-01-02T14:44:27+08:00",
       "status": "unavailable",
       "note": "尚未配置获授权的自动报价入口。"
     },
     {
       "source": "samsung",
-      "checkedAt": "2027-01-02T04:01:10+08:00",
+      "checkedAt": "2027-01-02T14:44:27+08:00",
       "status": "unavailable",
       "note": "尚未配置获授权的自动报价入口。"
     },
     {
       "source": "taobao",
-      "checkedAt": "2027-01-02T04:01:10+08:00",
+      "checkedAt": "2027-01-02T14:44:27+08:00",
       "status": "unavailable",
       "note": "尚未配置获授权的自动报价入口。"
     },
     {
       "source": "xianyu",
-      "checkedAt": "2027-01-02T04:01:10+08:00",
+      "checkedAt": "2027-01-02T14:44:27+08:00",
       "status": "unavailable",
       "note": "尚未配置获授权的自动报价入口。"
     },
     {
       "source": "zhuanzhuan",
-      "checkedAt": "2027-01-02T04:01:10+08:00",
+      "checkedAt": "2027-01-02T14:44:27+08:00",
       "status": "unavailable",
       "note": "尚未配置获授权的自动报价入口。"
     },
     {
       "source": "zhuanzhuan",
       "product": "honor-magic-v6",
-      "checkedAt": "2027-01-02T04:01:10+08:00",
-      "status": "ok",
-      "note": "已取得匹配规格的二手成交区间。"
+      "checkedAt": "2027-01-02T14:44:27+08:00",
+      "status": "unavailable",
+      "note": "转转成交行情返回了不同型号、代际或容量。"
     },
     {
       "source": "zhuanzhuan",
       "product": "pico-space-pro",
-      "checkedAt": "2027-01-02T04:01:10+08:00",
+      "checkedAt": "2027-01-02T14:44:27+08:00",
       "status": "unavailable",
       "note": "转转成交行情接口未返回区间。 本次在售搜索未找到匹配规格的商品。"
     },
     {
       "source": "zhuanzhuan",
       "product": "rtx-5070",
-      "checkedAt": "2027-01-02T04:01:10+08:00",
+      "checkedAt": "2027-01-02T14:44:27+08:00",
       "status": "unavailable",
       "note": "转转成交行情接口未返回区间。 本次在售搜索未找到匹配规格的商品。"
     },
     {
       "source": "zhuanzhuan",
       "product": "rtx-5070-ti",
-      "checkedAt": "2027-01-02T04:01:10+08:00",
+      "checkedAt": "2027-01-02T14:44:27+08:00",
       "status": "unavailable",
       "note": "转转成交行情接口未返回区间。 本次在售搜索未找到匹配规格的商品。"
     },
     {
       "source": "zhuanzhuan",
       "product": "samsung-fold8",
-      "checkedAt": "2027-01-02T04:01:10+08:00",
-      "status": "ok",
-      "note": "已取得匹配规格的二手成交区间。"
+      "checkedAt": "2027-01-02T14:44:27+08:00",
+      "status": "unavailable",
+      "note": "转转成交行情返回了不同型号、代际或容量。"
     },
     {
       "source": "zhuanzhuan",
       "product": "vision-pro",
-      "checkedAt": "2027-01-02T04:01:10+08:00",
+      "checkedAt": "2027-01-02T14:44:27+08:00",
       "status": "unavailable",
       "note": "转转成交行情接口未返回区间。 本次在售搜索未找到匹配规格的商品。"
     }
